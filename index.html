@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>승주의 기본 개념 확인 · 동사의 시제 + 감정·성격 어휘</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2d3436; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.25rem; color: #2e7d6e; margin-bottom: 6px; }
+  .sub { font-size: 0.88rem; color: #778; margin-bottom: 18px; line-height: 1.7; }
+  .badge { display: inline-block; background: #e4efec; color: #2e7d6e; font-size: 0.78rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #cdd; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2e7d6e; border: none; border-radius: 10px; cursor: pointer; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .btn.sub-btn { background: #8fa5a1; }
+  .progress { font-size: 0.85rem; color: #789; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .srctag { display: inline-block; font-size: 0.75rem; color: #2e7d6e; background: #e8f3f1; border-radius: 6px; padding: 3px 9px; margin-bottom: 12px; }
+  .bar { height: 6px; background: #e3ecea; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2e7d6e; border-radius: 3px; width: 0; transition: width .25s; }
+  .qtext { font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; }
+  .qtext .stage { display: block; background: #f6f9f8; border-left: 3px solid #9dc0b8; border-radius: 6px; padding: 10px 12px; margin: 10px 0 4px; font-size: 1rem; line-height: 1.8; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; background: #f6f9f8; border: 1.5px solid #dde5e3; border-radius: 10px; cursor: pointer; line-height: 1.5; }
+  .choice:active { background: #e2efec; }
+  .num { color: #2e7d6e; font-weight: bold; margin-right: 6px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2e7d6e; text-align: center; margin: 10px 0; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2e7d6e; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.8; }
+  .exp.wrong { border-left-color: #c0392b; }
+  .exp b { color: #2e7d6e; }
+  .exp.wrong .exp-head b { color: #c0392b; }
+  .ans-line { display: block; margin: 3px 0 6px; font-size: 0.85rem; color: #667; }
+  .footer { text-align: center; font-size: 0.8rem; color: #9ab; margin: 8px 0 20px; }
+  .hidden { display: none; }
+  .keyhint { text-align: center; font-size: 0.78rem; color: #9aa; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <div class="badge">영핏 지나티처 · 기본 개념 확인</div>
+    <h1>승주의 기본 개념 확인 ✏️</h1>
+    <p class="sub">오늘 공부한 <b>Unit 04 동사의 시제(진행시제 · 현재완료)</b>와 <b>Voca Day 17 감정·성격 어휘</b>, 그리고 <b>Dictation Test 09 받아쓰기 표현</b>의 기본 개념을 확인해요.<br><br>
+    <b>2영역 × 10문항 = 총 20문항</b><br>
+    1영역 <b>동사의 시제 — 진행형과 현재완료</b> (10문항)<br>
+    2영역 <b>감정·성격 어휘 + 받아쓰기 표현</b> (10문항)<br><br>
+    어려운 문제가 아니라 <b>기본 개념을 정확히 알고 있는지</b> 확인하는 문제들이에요 😊<br>
+    문제를 다 풀면 <b>한 문제씩 자세한 해설</b>이 나오니 꼭 읽어보세요!<br>
+    풀던 기록은 자동 저장되니 중간에 꺼져도 이어서 할 수 있어요.<br>
+    영역이 끝날 때마다 결과를 복사해서 지나티처에게 카톡으로 보내주세요!<br><br>
+    기초를 탄탄하게, 하나씩! 승주 화이팅 💪 이름을 입력하고 시작하세요.</p>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>1영역 시작하기</button>
+  </div>
+
+  <!-- 이어하기 화면 -->
+  <div class="card hidden" id="resume-card">
+    <h1>이어서 풀 수 있어요! 🔄</h1>
+    <p class="sub" id="resume-info"></p>
+    <button class="btn" id="resume-btn">이어서 하기</button>
+    <button class="btn sub-btn" id="restart-btn">처음부터 다시 하기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="prog-num"></span><span id="prog-pct"></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="srctag" id="srctag"></span>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <p class="keyhint" id="keyhint">숫자키 1~4로도 선택할 수 있어요</p>
+  </div>
+
+  <!-- 영역별 결과 화면 -->
+  <div class="card hidden" id="sec-result-card">
+    <h1 id="sec-result-title"></h1>
+    <div class="score-big" id="sec-score"></div>
+    <p class="sub" id="sec-wrong" style="text-align:center"></p>
+    <button class="btn" id="sec-copy-btn"></button>
+    <button class="btn" id="next-sec-btn" style="background:#38699e"></button>
+    <div id="total-block" class="hidden" style="margin-top:22px; border-top:2px dashed #dde5e3; padding-top:18px">
+      <p class="sub" style="text-align:center; margin-bottom:4px">🏆 전체 최종 결과</p>
+      <div class="score-big" id="total-score"></div>
+      <p class="sub" id="total-detail" style="text-align:center"></p>
+      <button class="btn" id="total-copy-btn">전체 결과 복사 (카톡용)</button>
+    </div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px">📝 이 영역 해설 — 틀린 문제 위주로 꼭 읽어보세요!</p>
+      <div id="sec-explanations"></div>
+    </div>
+  </div>
+
+  <div class="footer">영핏 지나티처 · 기초부터 탄탄하게! 승주 화이팅 💪</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통, 학생 화면엔 표시 안 함) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+var ALL = [
+ {
+  "src": "개념 ① 진행시제의 형태",
+  "q": "‘~하는 중이다’를 나타내는 <b>진행시제</b>의 기본 형태로 알맞은 것은?",
+  "choices": [
+   "be동사(am·is·are) + 동사원형-ing",
+   "be동사(am·is·are) + 동사원형",
+   "have/has + 과거분사",
+   "will + 동사원형-ing"
+  ],
+  "answer": "be동사(am·is·are) + 동사원형-ing",
+  "exp": "정답은 <b>be동사 + 동사원형-ing</b>! ✅<br>진행시제는 <b>어느 시점에 진행되고 있는 동작</b>을 나타내요.<br>· 현재진행형 <b>am/is/are + V-ing</b> → ~하는 중이다<br>· 과거진행형 <b>was/were + V-ing</b> → ~하는 중이었다<br><br>교재 예문으로 확인해요.<br>· Henry <b>is playing</b> the guitar for me.<br>· Where is Claire? – She <b>is taking</b> a bath.<br>· I <b>was watching</b> TV at that time.<br><br>⚠️ <b>be동사를 빼먹으면 안 돼요!</b> She taking a bath. (✗) → She <b>is</b> taking a bath. (○)<br>-ing 혼자서는 동사 노릇을 못 한답니다 😊"
+ },
+ {
+  "src": "개념 ② 과거진행형",
+  "q": "빈칸에 알맞은 것은?<span class='stage'>When you called me yesterday, I ______.<br><span style='color:#778;font-size:0.9rem'>(네가 어제 나에게 전화했을 때, 나는 자고 있었다.)</span></span>",
+  "choices": [
+   "was sleeping",
+   "am sleeping",
+   "have slept",
+   "was slept"
+  ],
+  "answer": "was sleeping",
+  "exp": "정답은 <b>was sleeping</b>! 😴<br>called(전화했다)는 <b>과거</b>예요. 그 과거의 순간에 <b>진행 중</b>이던 동작이니까 <b>과거진행형(was/were + V-ing)</b>을 써요.<br>주어가 <b>I</b>니까 be동사는 <b>was</b> → <b>was sleeping</b> ✅<br><br>왜 나머지는 안 될까요?<br>· am sleeping ✗ → ‘지금 자는 중’이라 어제와 안 맞아요<br>· have slept ✗ → 현재완료라 yesterday와 함께 못 써요<br>· was slept ✗ → 수동태 모양인데, sleep은 ‘누가 나를 재우다’ 같은 뜻이 아니라서 수동태로 쓰지 않아요<br><br>💡 <b>과거 문장 안에서 ‘~하는 중이었다’ = was/were + V-ing!</b>"
+ },
+ {
+  "src": "개념 ③ 현재시제 vs 현재진행",
+  "q": "두 문장의 쓰임을 바르게 설명한 것은?<span class='stage'>ⓐ Water boils at 100°C.<br>ⓑ The water is boiling.</span>",
+  "choices": [
+   "ⓐ는 언제나 그런 사실, ⓑ는 지금 끓고 있는 중",
+   "ⓐ는 지금 끓고 있는 중, ⓑ는 언제나 그런 사실",
+   "둘 다 지금 일어나는 일이라 뜻이 똑같다",
+   "ⓐ는 미래의 예정, ⓑ는 과거의 습관"
+  ],
+  "answer": "ⓐ는 언제나 그런 사실, ⓑ는 지금 끓고 있는 중",
+  "exp": "정답은 <b>ⓐ 언제나 그런 사실 / ⓑ 지금 끓는 중</b>! 🔥<br><br>· <b>현재시제</b> = 변하지 않는 사실, 반복되는 습관<br>　Water <b>boils</b> at 100°C. → 물은 (원래) 100도에서 끓는다<br>· <b>현재진행형</b> = 말하는 <b>바로 지금</b> 진행 중인 동작<br>　The water <b>is boiling</b>. → (지금) 물이 끓고 있다<br><br>같은 원리를 다른 문장으로도 확인해요.<br>· I <b>play</b> soccer. 나는 (평소에) 축구를 한다<br>· I <b>am playing</b> soccer. 나는 (지금) 축구하는 중이다<br><br>💡 문장에 <b>now, right now, at this moment</b>가 있으면 진행형, <b>always, usually, every day</b>가 있으면 현재시제예요 👀"
+ },
+ {
+  "src": "개념 ④ 과거시제 vs 과거진행",
+  "q": "빈칸에 알맞은 것은?<span class='stage'>He ______ at a chocolate company in 2003.<br><span style='color:#778;font-size:0.9rem'>(그는 2003년에 초콜릿 회사에서 일하고 있었다.)</span></span>",
+  "choices": [
+   "was working",
+   "were working",
+   "is working",
+   "has worked"
+  ],
+  "answer": "was working",
+  "exp": "정답은 <b>was working</b>! 🍫<br>2003년이라는 <b>과거의 한 시점</b>에 계속 진행되던 일 → <b>과거진행형(was/were + V-ing)</b>.<br>주어 <b>He</b>는 3인칭 단수라서 be동사는 <b>was</b> ✅<br><br>바로 옆 문장과 비교해 보세요.<br>· He <b>worked</b> late yesterday. → 어제 늦게까지 일했다 <b>[과거 — 이미 끝난 동작]</b><br>· He <b>was working</b> at a chocolate company in 2003. → 2003년에 일하는 중이었다 <b>[과거진행 — 그때 진행 중]</b><br><br>왜 나머지는 안 될까요?<br>· were working ✗ → were는 주어가 you·we·they일 때<br>· is working ✗ → 지금 일하는 중이라 2003년과 안 맞아요<br>· has worked ✗ → 현재완료는 in 2003 같은 <b>과거 시점 표현</b>과 함께 못 써요"
+ },
+ {
+  "src": "개념 ⑤ be going to의 두 가지 얼굴",
+  "q": "밑줄 친 <b>be going to</b>의 쓰임이 <b>나머지와 다른</b> 것은?",
+  "choices": [
+   "Where are you going? – I'm <u>going to</u> the dentist.",
+   "I'm <u>going to</u> marry him.",
+   "We are <u>going to</u> build a house over there.",
+   "She is <u>going to</u> visit her grandma tomorrow."
+  ],
+  "answer": "Where are you going? – I'm <u>going to</u> the dentist.",
+  "exp": "정답은 <b>I'm going to the dentist.</b> 🦷<br><br>같은 <b>be going to</b>인데 뒤에 무엇이 오느냐로 뜻이 완전히 달라져요!<br>· to 뒤에 <b>장소·명사</b> → go의 <b>진행형</b>, ‘~에 <b>가는 중</b>이다’<br>　I'm going to <b>the dentist</b>. 나 치과에 가는 중이야<br>· to 뒤에 <b>동사원형</b> → <b>예정·계획</b>, ‘~할 것이다’<br>　I'm going to <b>marry</b> him. 나 그와 결혼할 거야<br>　We are going to <b>build</b> a house. 우리는 집을 지을 거야<br>　She is going to <b>visit</b> her grandma. 그녀는 할머니를 찾아뵐 거야<br><br>💡 <b>to 뒤만 딱 보세요!</b> 명사면 ‘가는 중’, 동사원형이면 ‘~할 예정’.<br>💛 승주가 교재에 적어둔 <b>‘be going to + 동사원형’</b> 메모가 바로 이 구분이에요. 아주 잘 정리했어요 👍"
+ },
+ {
+  "src": "개념 ⑥ 현재완료의 형태",
+  "q": "<b>현재완료</b>의 형태로 알맞은 것은?",
+  "choices": [
+   "have/has + 과거분사(p.p.)",
+   "have/has + 동사원형",
+   "be동사 + 과거분사(p.p.)",
+   "will + 과거분사(p.p.)"
+  ],
+  "answer": "have/has + 과거분사(p.p.)",
+  "exp": "정답은 <b>have/has + 과거분사(p.p.)</b>! ✅<br>현재완료는 <b>과거부터 지금까지 이어지는</b> 동작이나 상태를 나타내요.<br>· 주어가 <b>3인칭 단수</b>(He, She, It, My mom, Somebody) → <b>has</b><br>· 그 밖의 주어(I, You, We, They, 복수 명사) → <b>have</b><br><br>교재 예문으로 확인해요.<br>· I <b>have</b> never <b>cried</b> so much in my life.<br>· My new sneakers <b>have</b> just <b>arrived</b>. (sneakers = 복수 → have)<br>· Somebody <b>has broken</b> my laptop.<br><br>⚠️ have 뒤에는 반드시 <b>과거분사</b>! 동사원형이나 과거형을 쓰면 안 돼요.<br>have broke (✗) → have <b>broken</b> (○)<br>has went (✗) → has <b>gone</b> (○)"
+ },
+ {
+  "src": "개념 ⑦ 현재완료 — 경험 용법",
+  "q": "‘너 회를 <b>먹어 본 적</b> 있니?’를 영어로 바르게 쓴 것은?",
+  "choices": [
+   "Have you ever had sashimi?",
+   "Have you ever have sashimi?",
+   "Do you ever had sashimi?",
+   "Are you ever had sashimi?"
+  ],
+  "answer": "Have you ever had sashimi?",
+  "exp": "정답은 <b>Have you ever had sashimi?</b> 🍣<br>‘~해 본 적 있다’는 현재완료의 <b>경험</b> 용법이에요.<br>의문문 순서는 <b>Have + 주어 + 과거분사 ~?</b><br>have(먹다)의 과거분사는 <b>had</b> → Have you ever <b>had</b> ~? ✅<br><br>현재완료의 4가지 뜻도 한 번에 정리해요.<br>① <b>경험</b> ~해 본 적 있다 : I've <b>gone</b> bungee jumping only once.<br>② <b>계속</b> 계속 ~해 오다 : I <b>have used</b> this cell phone for four years.<br>③ <b>완료</b> 막 ~했다 : I <b>have already finished</b> all the homework.<br>④ <b>결과</b> ~해 버렸다 : Somebody <b>has broken</b> my laptop.<br><br>⚠️ <b>대답도 조심!</b> Have you ~? 로 물으면 <b>Yes, I have. / No, I haven't.</b><br>Yes, I do. (✗) — 이건 Do you ~? 에 대한 대답이에요.<br>💡 <b>ever</b>(한 번이라도) · <b>never</b>(한 번도 ~않다)는 경험 용법의 단짝이에요 😊"
+ },
+ {
+  "src": "개념 ⑧ 현재완료 — for와 since",
+  "q": "빈칸에 알맞은 것은?<span class='stage'>I have known Kevin ______ two years.<br><span style='color:#778;font-size:0.9rem'>(나는 케빈을 2년째 알고 지낸다.)</span></span>",
+  "choices": [
+   "for",
+   "since",
+   "in",
+   "ago"
+  ],
+  "answer": "for",
+  "exp": "정답은 <b>for</b>! ⏳<br>현재완료의 <b>계속</b> 용법(과거부터 지금까지 쭉!)에는 짝꿍 두 개가 있어요.<br>· <b>for + 기간</b> (얼마 <b>동안</b>) → for <b>two years</b>, for four years, for a week<br>· <b>since + 시작 시점</b> (언제<b>부터</b>) → since 2020, since last Monday, since I was ten<br><br>two years는 ‘2년이라는 <b>기간</b>’이니까 <b>for</b> ✅<br>· I have used this cell phone <b>for</b> four years. 이 휴대폰을 4년째 쓰고 있다<br>· I have known him <b>since</b> 2020. 2020년부터 그를 알고 지낸다<br><br>⚠️ <b>ago</b>는 현재완료와 절대 못 써요! two years ago는 ‘2년 전’이라는 딱 잘린 과거라서 <b>과거시제</b>와만 쓴답니다.<br>💡 헷갈리면 이렇게! <b>숫자 + 단위</b>면 for, <b>연도·요일·사건</b>이면 since 😊"
+ },
+ {
+  "src": "개념 ⑨ have gone to vs have been to",
+  "q": "<b>Mike has gone to Spain.</b>의 뜻으로 알맞은 것은?",
+  "choices": [
+   "마이크는 스페인에 가버려서 지금 여기 없다",
+   "마이크는 스페인에 가본 적이 있다",
+   "마이크는 지금 스페인으로 가는 중이다",
+   "마이크는 스페인에 갈 예정이다"
+  ],
+  "answer": "마이크는 스페인에 가버려서 지금 여기 없다",
+  "exp": "정답은 <b>가버려서 지금 여기 없다</b>! ✈️<br>딱 한 글자 차이인데 뜻이 완전히 달라지는 단짝이에요.<br><br>· have <b>gone</b> to ~ : ~로 <b>가버렸다</b> → 그래서 <b>지금 여기 없음</b> <b>[결과]</b><br>　Mike <b>has gone to</b> Spain. 마이크는 스페인으로 떠나서 지금 없어요<br>· have <b>been</b> to ~ : ~에 <b>가본 적이 있다</b> → <b>지금은 돌아와 있음</b> <b>[경험]</b><br>　I <b>have been to</b> Spain twice. 나는 스페인에 두 번 가봤어요<br><br>💡 그래서 주어가 <b>I나 You</b>일 때는 has/have gone to를 잘 안 써요. ‘내가 여기 없다’는 말은 이상하니까요 😄<br>💛 승주 포인트: 8/10 클리닉에서도 이 짝을 헷갈렸어요. <b>gone = 갔다(없음) / been = 갔다 왔다(있음)</b> — 이 한 줄만 기억하면 끝! 👍"
+ },
+ {
+  "src": "개념 ⑩ 현재완료와 함께 못 쓰는 말",
+  "q": "밑줄 친 부분이 <b>틀린</b> 문장은?",
+  "choices": [
+   "I <u>have watched</u> TV two hours ago.",
+   "I <u>have watched</u> TV for two hours.",
+   "I <u>watched</u> TV yesterday.",
+   "I <u>have just arrived</u> in Brazil."
+  ],
+  "answer": "I <u>have watched</u> TV two hours ago.",
+  "exp": "정답(틀린 문장)은 <b>I have watched TV two hours ago.</b> ❌<br>현재완료는 ‘과거부터 <b>지금까지</b> 이어지는 일’이라서, <b>딱 잘린 과거</b>를 가리키는 말과는 함께 쓸 수 없어요.<br><br>❌ 현재완료와 <b>못 쓰는</b> 말<br>　<b>ago, yesterday, last night/week/year, in 2003, just now, When ~?</b><br>✅ 현재완료와 <b>잘 어울리는</b> 말<br>　<b>just, already, yet, ever, never, before, for ~, since ~</b><br><br>· I have watched TV two hours ago. (✗) → I <b>watched</b> TV two hours ago. (○ 과거시제로!)<br>· I <b>have watched</b> TV <b>for</b> two hours. (○ 2시간째 보는 중)<br>· I <b>watched</b> TV yesterday. (○ 어제 봤다 — 과거)<br>· I have <b>just arrived</b> in Brazil. (○ 막 도착했다 — 완료)<br><br>💛 승주 포인트: 예전 클리닉에서도 <b>ago·last~</b>가 있는데 현재완료를 고른 적이 있었어요. 시제 문제를 만나면 <b>‘시간을 나타내는 말’부터 동그라미 치기</b> — 이 습관 하나면 절반은 맞고 들어가요! 👀"
+ },
+
+ {
+  "src": "어휘 ① nervous",
+  "q": "다음 뜻에 알맞은 단어는?<span class='stage'>[형] 긴장한, 초조한</span>",
+  "choices": [
+   "nervous",
+   "gentle",
+   "curious",
+   "greedy"
+  ],
+  "answer": "nervous",
+  "exp": "정답은 <b>nervous</b>! 😰<br>· I'm <b>nervous</b> about the test. 시험 때문에 긴장돼.<br>· Don't be <b>nervous</b>. You'll do great! 긴장하지 마. 잘할 거야!<br><br>✍️ 철자 조심! <b>n-e-r-v-o-u-s</b><br>‘너<b>~르</b>버스’라고 소리 내면서 <b>r</b>을 확실히 발음하면 손이 기억해요.<br><br>나머지 단어도 함께 정리해요.<br>· <b>gentle</b> 온화한, 부드러운<br>· <b>curious</b> 호기심이 많은 (curiosity 호기심)<br>· <b>greedy</b> 탐욕스러운, 욕심 많은<br><br>💛 지난 단어시험에서 이 단어의 철자를 놓쳤어요. 오늘 확실히 잡고 가요! 💪"
+ },
+ {
+  "src": "어휘 ② brave · greedy · regret · strict",
+  "q": "단어와 뜻이 <b>잘못</b> 연결된 것은?",
+  "choices": [
+   "brave – 탐욕스러운",
+   "greedy – 탐욕스러운",
+   "regret – 후회하다",
+   "strict – 엄격한"
+  ],
+  "answer": "brave – 탐욕스러운",
+  "exp": "정답(틀린 연결)은 <b>brave – 탐욕스러운</b>! 🦸<br><b>brave</b>는 <b>용감한</b>이고, <b>탐욕스러운</b>은 <b>greedy</b>예요.<br><br>· He is a <b>brave</b> firefighter. 그는 용감한 소방관이다.<br>· Don't be so <b>greedy</b>. 그렇게 욕심부리지 마.<br>· I <b>regret</b> my mistake. 나는 내 실수를 후회한다.<br>· Our teacher is <b>strict</b> about the rules. 우리 선생님은 규칙에 엄격하시다.<br><br>💡 brave와 greedy는 느낌이 정반대예요. <b>brave = 브레이브 = 용감</b>, <b>greedy = 그리디 = 그리도 욕심 많은</b> — 소리로 묶어두면 안 헷갈려요 😊"
+ },
+ {
+  "src": "어휘 ③ regret",
+  "q": "빈칸에 알맞은 단어는?<span class='stage'>I ______ what I said to her.<br><span style='color:#778;font-size:0.9rem'>(나는 그녀에게 한 말을 후회한다.)</span></span>",
+  "choices": [
+   "regret",
+   "respect",
+   "protect",
+   "reject"
+  ],
+  "answer": "regret",
+  "exp": "정답은 <b>regret</b>! 😔<br><b>regret</b> [동] 후회하다 [명] 후회 — <b>동사와 명사 둘 다</b> 되는 단어예요.<br>· I <b>regret</b> my mistake. 나는 내 실수를 후회한다. [동사]<br>· He has no <b>regrets</b>. 그는 후회가 없다. [명사]<br><br>🔍 <b>re</b>(다시) + <b>gret</b>(슬퍼하다) → 다시 떠올리며 슬퍼하는 것 = <b>후회</b><br><br>비슷하게 생긴 단어들과 구분해요.<br>· <b>respect</b> 존경하다 · <b>protect</b> 보호하다 · <b>reject</b> 거절하다<br>모두 re-, pro- 로 시작해서 헷갈리기 쉬워요. <b>뒷부분</b>을 눈여겨보세요 👀"
+ },
+ {
+  "src": "어휘 ④ comfort와 comfortable",
+  "q": "빈칸에 알맞게 짝지어진 것은?<span class='stage'>ⓐ Be ______ about your appearance. (외모에 대해 편안해지세요)<br>ⓑ Her words gave me ______. (그녀의 말은 나에게 위로를 주었다)</span>",
+  "choices": [
+   "ⓐ comfortable – ⓑ comfort",
+   "ⓐ comfort – ⓑ comfortable",
+   "ⓐ comfortable – ⓑ comfortably",
+   "ⓐ comfort – ⓑ comforts"
+  ],
+  "answer": "ⓐ comfortable – ⓑ comfort",
+  "exp": "정답은 <b>ⓐ comfortable – ⓑ comfort</b>! 💗<br>뿌리는 같지만 <b>품사가 달라요</b>. 자리를 보면 답이 보입니다!<br><br>· <b>comfortable</b> [형] 편안한 → <b>be동사 뒤에는 형용사</b><br>　Be <b>comfortable</b> about your appearance. ✅<br>· <b>comfort</b> [명] 편안, 위로 / [동] 위로하다 → <b>gave me + 명사</b><br>　Her words gave me <b>comfort</b>. ✅<br>　She <b>comforted</b> her friend. 그녀는 친구를 위로했다. [동사]<br><br>💡 <b>빈칸 앞을 먼저 보기!</b><br>　be동사(am·is·are·be) 뒤 → <b>형용사</b><br>　give/gave, have 같은 동사 뒤 → <b>명사</b><br>이 ‘자리 감각’이 중2 문법의 핵심이에요. 단어를 외울 때 <b>뜻 + 품사</b>를 같이 외워두면 문법 문제까지 함께 맞을 수 있어요 👍"
+ },
+ {
+  "src": "어휘 ⑤ strict · mood · bold · selfish",
+  "q": "밑줄 친 단어의 뜻이 알맞지 <b>않은</b> 것은?",
+  "choices": [
+   "Our teacher is <u>strict</u> about the rules. (관대한)",
+   "The music changed my <u>mood</u>. (기분)",
+   "Make a <u>bold</u> choice for your future. (대담한)",
+   "It is rude to be <u>selfish</u>. (이기적인)"
+  ],
+  "answer": "Our teacher is <u>strict</u> about the rules. (관대한)",
+  "exp": "정답(틀린 것)은 <b>strict – 관대한</b>! ❌<br><b>strict</b>는 <b>엄격한</b>이에요. ‘관대한’은 <b>generous</b>랍니다.<br>· Our teacher is <b>strict</b> about the rules. 우리 선생님은 규칙에 <b>엄격하시다</b>.<br><br>나머지는 모두 맞아요. 문장째로 외워두면 좋아요!<br>· <b>mood</b> 기분, 분위기 → The music changed my <b>mood</b>. 그 음악이 내 기분을 바꿔놓았다.<br>· <b>bold</b> 대담한, 용감한 → Make a <b>bold</b> choice for your future. 미래를 위해 대담한 선택을 해라.<br>· <b>selfish</b> 이기적인 → It is rude to be <b>selfish</b>. 이기적으로 구는 것은 무례하다.<br><br>💡 <b>self</b>(자기 자신) + <b>-ish</b> → 자기만 생각하는 = <b>이기적인</b>. 이렇게 쪼개면 뜻이 저절로 기억나요 😊"
+ },
+ {
+  "src": "어휘 ⑥ sense와 make sense",
+  "q": "두 문장에서 <b>sense</b>의 뜻이 알맞게 짝지어진 것은?<span class='stage'>ⓐ He has a good <b>sense</b> of style.<br>ⓑ It makes <b>sense</b> to save money.</span>",
+  "choices": [
+   "ⓐ 감각 – ⓑ 말이 되다 (이치에 맞다)",
+   "ⓐ 말이 되다 – ⓑ 감각",
+   "ⓐ 감정 – ⓑ 죄책감",
+   "ⓐ 느끼다 – ⓑ 감각"
+  ],
+  "answer": "ⓐ 감각 – ⓑ 말이 되다 (이치에 맞다)",
+  "exp": "정답은 <b>ⓐ 감각 – ⓑ 말이 되다</b>! 🎯<br><b>sense</b> [명] 감각, 느낌 / [동] 느끼다<br><br>· a good <b>sense</b> of style = 스타일 <b>감각</b>이 좋다<br>　(a good sense of humor 유머 감각도 자주 나와요!)<br>· <b>make sense</b> = <b>말이 되다, 이치에 맞다</b> — 통째로 외우는 <b>덩어리 표현</b>이에요<br>　It makes sense to save money. 돈을 아끼는 것은 <b>이치에 맞다(현명하다)</b>.<br>　That makes sense! 아, 그렇구나! / 말이 되네!<br><br>💡 같은 단어라도 <b>붙어 다니는 짝</b>에 따라 뜻이 달라져요. make sense처럼 <b>덩어리째</b> 외우면 시험에서 바로 보입니다 👀"
+ },
+ {
+  "src": "받아쓰기 ① cake와 coke",
+  "q": "받아쓰기 문장이에요. 빈칸에 알맞은 것은?<span class='stage'>We can also use it to bake a ______.<br><span style='color:#778;font-size:0.9rem'>(그것으로 케이크를 구울 수도 있어요.)</span></span>",
+  "choices": [
+   "cake",
+   "coke",
+   "cage",
+   "cook"
+  ],
+  "answer": "cake",
+  "exp": "정답은 <b>cake</b>! 🍰<br>· <b>cake</b> [케읶] 케이크 🍰<br>· <b>coke</b> [코욱] 콜라 🥤<br>모음 하나 차이지만 완전히 다른 단어예요!<br><br>✅ <b>bake a cake</b> 케이크를 굽다 — 통째로 기억해요.<br>😄 콜라는 굽지 않죠? 받아쓰기를 하고 나서 <b>‘이 문장이 말이 되나?’</b> 한 번만 다시 읽어보면 이런 실수를 잡을 수 있어요.<br><br>💡 <b>a_e / o_e 패턴</b> 정리<br>　c<b>a</b>k<b>e</b> [케읶] · b<b>a</b>k<b>e</b> [베읶] · m<b>a</b>k<b>e</b> [메읶]<br>　c<b>o</b>k<b>e</b> [코욱] · n<b>o</b>t<b>e</b> [노웉] · h<b>o</b>p<b>e</b> [호웊]<br>💛 승주 포인트: 받아쓰기는 <b>소리 → 철자 → 뜻 확인</b> 3단계! 마지막 뜻 확인만 추가하면 점수가 확 올라가요 👏"
+ },
+ {
+  "src": "받아쓰기 ② classical music · be held",
+  "q": "받아쓰기 문장이에요. 빈칸에 알맞게 짝지어진 것은?<span class='stage'>There will be a ⓐ______ music concert next Friday.<br>It ⓑ______ at the Symphony Hall.<br><span style='color:#778;font-size:0.9rem'>(다음 주 금요일에 클래식 음악 콘서트가 있을 거예요. 그것은 심포니 홀에서 열립니다.)</span></span>",
+  "choices": [
+   "ⓐ classical – ⓑ will be held",
+   "ⓐ classic – ⓑ will be hold",
+   "ⓐ classical – ⓑ will be holding",
+   "ⓐ classic – ⓑ will held up"
+  ],
+  "answer": "ⓐ classical – ⓑ will be held",
+  "exp": "정답은 <b>classical – will be held</b>! 🎻<br><br>ⓐ <b>classical music</b> = 클래식 음악 (덩어리 표현)<br>　<b>classical</b> 고전 음악의, 클래식의 / <b>classic</b> 명작의, 전형적인<br>　음악 앞에는 <b>classical</b>을 써요 → a <b>classical</b> music concert ✅<br><br>ⓑ <b>be held</b> = 열리다, 개최되다 <b>[수동태]</b><br>　hold(개최하다)의 과거분사는 <b>held</b><br>　The concert <b>will be held</b> at the Symphony Hall. 콘서트는 심포니 홀에서 <b>열릴 것이다</b>.<br>　⚠️ will be <b>hold</b> (✗) — 수동태는 be동사 + <b>과거분사</b>!<br>　⚠️ <b>held up</b>은 ‘지연되다, 붙잡히다’라는 완전히 다른 뜻이에요.<br><br>💡 행사 문장에는 <b>be held</b>가 단골로 나와요.<br>　The festival <b>was held</b> last week. 축제는 지난주에 열렸다.<br>　The meeting <b>will be held</b> tomorrow. 회의는 내일 열릴 것이다."
+ },
+ {
+  "src": "받아쓰기 ③ room service · anything else",
+  "q": "받아쓰기 문장이에요. 빈칸에 알맞게 짝지어진 것은?<span class='stage'>W: I'd like to order room ⓐ______, please.<br>M: Is there anything ⓑ______ that you need?<br><span style='color:#778;font-size:0.9rem'>(룸서비스를 주문하고 싶어요. / 그 밖에 더 필요한 것이 있나요?)</span></span>",
+  "choices": [
+   "ⓐ service – ⓑ else",
+   "ⓐ servise – ⓑ else",
+   "ⓐ service – ⓑ more",
+   "ⓐ servis – ⓑ other"
+  ],
+  "answer": "ⓐ service – ⓑ else",
+  "exp": "정답은 <b>service – else</b>! 🏨<br><br>ⓐ <b>room service</b> = (호텔) 룸서비스<br>　철자는 <b>s-e-r-v-i-c-e</b> — ‘서비스’로 소리 나지만 끝은 <b>-ce</b>예요!<br>　같은 패턴: pra<b>ctice</b>, offi<b>ce</b>, pri<b>ce</b>, noti<b>ce</b><br><br>ⓑ <b>anything else</b> = 그 밖에 다른 것<br>　<b>else</b>는 something · anything · nothing · someone <b>뒤에</b> 붙어요.<br>　Is there anything <b>else</b>? 그 밖에 더 필요한 것 있나요?<br>　⚠️ anything <b>more</b> (✗) / anything <b>other</b> (✗) — 이 자리에는 <b>else</b>만 옵니다.<br><br>💡 식당·호텔 대화 듣기에 100% 나오는 표현이에요. 답도 함께 기억해요!<br>　“Is there anything else?” – “<b>No, that's all. Thank you.</b>”"
+ },
+ {
+  "src": "받아쓰기 ④ more + 복수명사",
+  "q": "받아쓰기 문장이에요. 빈칸에 알맞은 것은?<span class='stage'>Well, can you get me more ______, please?<br><span style='color:#778;font-size:0.9rem'>(수건을 좀 더 갖다주시겠어요?)</span></span>",
+  "choices": [
+   "towels",
+   "towel",
+   "a towel",
+   "towel's"
+  ],
+  "answer": "towels",
+  "exp": "정답은 <b>towels</b>! 🛁<br><b>more</b>(더 많은) 뒤에 셀 수 있는 명사가 오면 반드시 <b>복수형(-s)</b>이에요.<br>· more <b>towels</b> 수건 몇 장 더 ✅<br>· more <b>books</b> · more <b>chairs</b> · more <b>questions</b><br><br>왜 나머지는 안 될까요?<br>· more <b>towel</b> (✗) → more에 이미 ‘여럿’이라는 뜻이 있어서 -s가 필요해요<br>· more <b>a towel</b> (✗) → a(하나)와 more(더 많은)는 함께 못 써요<br>· <b>towel's</b> (✗) → ‘수건의’라는 소유격이라 뜻이 안 맞아요<br><br>💛 승주 포인트: 받아쓰기에서 <b>끝의 -s</b>를 놓치는 일이 종종 있어요. 다 쓰고 나서 앞에 <b>more · many · two · a lot of</b> 같은 말이 있는지 딱 한 번만 확인하면 됩니다 👀<br><br>🎉 <b>20문항 완주!</b> 오늘 확인한 것 정리해요.<br>① 진행시제(현재진행 · 과거진행)와 be going to의 두 얼굴<br>② 현재완료 have/has + p.p. — 경험 · 계속 · 완료 · 결과<br>③ gone to vs been to, ago·yesterday는 현재완료 금지<br>④ 감정·성격 어휘(nervous · greedy · brave · regret · comfort · bold · mood · strict)<br>⑤ 받아쓰기 철자와 덩어리 표현(bake a cake · classical music · be held · anything else · more towels)<br><br>결과를 복사해서 지나티처에게 꼭 보내주세요. 정말 수고했어요! 👏💪"
+ }
+];
+
+var SECTIONS = [
+  { "name": "1영역 · 동사의 시제 (진행형 · 현재완료)", "start": 0, "end": 10 },
+  { "name": "2영역 · 감정·성격 어휘 + 받아쓰기 표현", "start": 10, "end": 20 }
+];
+var NSEC = SECTIONS.length;
+function secIndex(i) {
+  for (var s = 0; s < NSEC; s++) { if (i < SECTIONS[s].end) return s; }
+  return NSEC - 1;
+}
+
+/* ══════ 정답 위치 균등 분산 셔플 (영역별로 따로 분산) ══════ */
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function balancedAssign(n, k) {
+  var pool = [];
+  var base = Math.floor(n / k);
+  for (var p = 0; p < k; p++) { for (var c = 0; c < base; c++) pool.push(p); }
+  var remainder = n - pool.length;
+  var extraPositions = shuffleArr([0, 1, 2, 3]).slice(0, remainder);
+  extraPositions.forEach(function (p) { pool.push(p); });
+  return shuffleArr(pool);
+}
+(function prepareShuffledChoices() {
+  SECTIONS.forEach(function (sec) {
+    var idxs = [];
+    for (var idx = sec.start; idx < sec.end; idx++) idxs.push(idx);
+    var targetPositions = balancedAssign(idxs.length, 4);
+    idxs.forEach(function (idx, mi) {
+      var q = ALL[idx];
+      var shuffled = shuffleArr(q.choices);
+      var curPos = shuffled.indexOf(q.answer);
+      var target = targetPositions[mi];
+      var tmp = shuffled[target]; shuffled[target] = shuffled[curPos]; shuffled[curPos] = tmp;
+      q.shuffled = shuffled;
+    });
+  });
+})();
+
+/* ══════ 진행 상태 ══════ */
+var studentName = "";
+var current = 0;
+var answersLog = [];
+var elapsed = [0, 0];
+var sent = [false, false];
+var lastTick = 0;
+var curSec = 0;
+
+/* ══════ 진행 자동 저장 ══════ */
+var SAVE_KEY = "clinic-hsj-0814b";
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: 1, name: studentName, current: current, log: answersLog, elapsed: elapsed, sent: sent,
+      choices: ALL.map(function (q) { return q.shuffled || null; })
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return (s && s.v === 1 && s.name && s.log) ? s : null;
+  } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function show(id) {
+  ["start-card", "resume-card", "quiz-card", "sec-result-card"].forEach(function (c) {
+    document.getElementById(c).classList.toggle("hidden", c !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ══════ 시작 / 이어하기 ══════ */
+var nameInput = document.getElementById("name-input");
+var startBtn = document.getElementById("start-btn");
+nameInput.addEventListener("input", function () {
+  startBtn.disabled = nameInput.value.trim().length === 0;
+});
+nameInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !startBtn.disabled) startBtn.click();
+});
+startBtn.addEventListener("click", function () {
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  clearState();
+  current = 0; answersLog = []; elapsed = [0, 0]; sent = [false, false];
+  lastTick = Date.now();
+  saveState();
+  show("quiz-card");
+  showQuestion();
+});
+
+var savedState = loadState();
+if (savedState && savedState.current < ALL.length && savedState.log.length > 0) {
+  document.getElementById("resume-info").textContent =
+    savedState.name + " · " + savedState.log.length + "문제까지 푼 기록이 있어요. 이어서 풀까요?";
+  show("resume-card");
+}
+document.getElementById("resume-btn").addEventListener("click", function () {
+  studentName = savedState.name;
+  current = savedState.current;
+  answersLog = savedState.log;
+  elapsed = savedState.elapsed || [0, 0];
+  sent = savedState.sent || [false, false];
+  if (savedState.choices) {
+    ALL.forEach(function (q, i) { if (savedState.choices[i]) q.shuffled = savedState.choices[i]; });
+  }
+  lastTick = Date.now();
+  var si = secIndex(Math.max(0, current - 1));
+  curSec = secIndex(current);
+  if (current === SECTIONS[si].end && answersLog.length === current) {
+    showSectionResult(si);
+  } else {
+    show("quiz-card");
+    showQuestion();
+  }
+});
+document.getElementById("restart-btn").addEventListener("click", function () {
+  clearState();
+  show("start-card");
+});
+
+/* ══════ 문제 표시 ══════ */
+var CIRCLED = ["①", "②", "③", "④"];
+function showQuestion() {
+  var q = ALL[current];
+  var si = secIndex(current);
+  curSec = si;
+  var sec = SECTIONS[si];
+  document.getElementById("prog-num").textContent =
+    sec.name.split(" · ")[0] + "  ·  " + (current - sec.start + 1) + " / " + (sec.end - sec.start);
+  document.getElementById("prog-pct").textContent = "전체 " + Math.round(current / ALL.length * 100) + "%";
+  document.getElementById("bar-fill").style.width = ((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("srctag").textContent = q.src;
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.shuffled.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+    b.addEventListener("click", function () { pick(c); });
+    box.appendChild(b);
+  });
+  lastTick = Date.now();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("quiz-card").classList.contains("hidden")) return;
+  var q = ALL[current];
+  if (!q) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= q.shuffled.length) pick(q.shuffled[n - 1]);
+});
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = ALL[current];
+  var si = secIndex(current);
+  var ok = (choice === q.answer);
+  answersLog.push({ no: current + 1, ok: ok, chosen: choice, answer: q.answer });
+  elapsed[si] += Math.min(180, Math.round((Date.now() - lastTick) / 1000));
+  current++;
+  saveState();
+  setTimeout(function () {
+    locked = false;
+    if (current === SECTIONS[si].end) showSectionResult(si);
+    else showQuestion();
+  }, 250);
+}
+
+/* ══════ 영역 결과 ══════ */
+function secStats(si) {
+  var sec = SECTIONS[si];
+  var slice = answersLog.slice(sec.start, sec.end);
+  var score = slice.filter(function (l) { return l.ok; }).length;
+  var wrong = slice.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return { slice: slice, score: score, total: sec.end - sec.start, wrong: wrong };
+}
+function sectionMsg(si) {
+  var st = secStats(si);
+  return "[영핏 기본 개념 확인 " + (si + 1) + "/" + NSEC + " 결과]\n학생: " + studentName +
+         "\n영역: " + SECTIONS[si].name +
+         "\n점수: " + st.score + "/" + st.total +
+         "\n풀이 시간: " + Math.max(1, Math.round(elapsed[si] / 60)) + "분" +
+         "\n틀린 문항: " + (st.wrong.length ? st.wrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function totalMsg() {
+  var parts = SECTIONS.map(function (s, si) {
+    var st = secStats(si);
+    return (si + 1) + "영역 " + st.score + "/" + st.total;
+  });
+  var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+  var allWrong = answersLog.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return "[영핏 기본 개념 확인 최종 결과]\n학생: " + studentName +
+         "\n퀴즈: 한승주 기본 개념 확인 — 동사의 시제 + 감정·성격 어휘 (20문항)" +
+         "\n" + parts.join(" / ") +
+         "\n총점: " + totalScore + "/" + ALL.length +
+         "\n틀린 문항: " + (allWrong.length ? allWrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function copyText(btn, text, doneLabel) {
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = doneLabel;
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", text);
+  });
+}
+
+function showSectionResult(si) {
+  var st = secStats(si);
+  var isLast = si === NSEC - 1;
+  document.getElementById("sec-result-title").textContent =
+    isLast ? "모든 영역 완료! 정말 수고했어요 🎉" : (si + 1) + "영역 완료! 잘했어요 👏";
+  document.getElementById("sec-score").textContent = st.score + " / " + st.total;
+  document.getElementById("sec-wrong").textContent =
+    st.wrong.length ? "틀린 문항: " + st.wrong.join(", ") : "이 영역 전부 정답! 최고예요! 🏆";
+
+  var copyBtn = document.getElementById("sec-copy-btn");
+  copyBtn.textContent = (si + 1) + "영역 결과 복사 (카톡용)";
+  copyBtn.onclick = function () { copyText(copyBtn, sectionMsg(si), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+
+  var nextBtn = document.getElementById("next-sec-btn");
+  if (isLast) {
+    nextBtn.classList.add("hidden");
+    var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+    document.getElementById("total-block").classList.remove("hidden");
+    document.getElementById("total-score").textContent = totalScore + " / " + ALL.length;
+    document.getElementById("total-detail").textContent =
+      SECTIONS.map(function (s, idx) { var t = secStats(idx); return (idx + 1) + "영역 " + t.score + "/" + t.total; }).join("  ·  ");
+    var totalBtn = document.getElementById("total-copy-btn");
+    totalBtn.onclick = function () { copyText(totalBtn, totalMsg(), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+  } else {
+    nextBtn.classList.remove("hidden");
+    document.getElementById("total-block").classList.add("hidden");
+    nextBtn.textContent = "쉬었다가 " + (si + 2) + "영역 풀러 가기 →";
+    nextBtn.onclick = function () { show("quiz-card"); showQuestion(); };
+  }
+
+  var expBox = document.getElementById("sec-explanations");
+  expBox.innerHTML = "";
+  st.slice.forEach(function (log) {
+    var q = ALL[log.no - 1];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var ansLine = log.ok ? "" : '<span class="ans-line">내가 고른 답: ' + String(log.chosen).replace(/<[^>]*>/g, "") + " → 정답: " + q.answer.replace(/<[^>]*>/g, "") + "</span>";
+    d.innerHTML = '<div class="exp-head"><b>Q' + log.no + " " +
+      (log.ok ? "정답! ✓" : "오답 - 다시 보기") + "</b></div>" + ansLine + q.exp;
+    expBox.appendChild(d);
+  });
+
+  if (!sent[si]) {
+    sent[si] = true;
+    saveState();
+    engfitSubmit({
+      quizId: "concept-hsj-0814b-p" + (si + 1),
+      quizTitle: "한승주 기본 개념 확인 " + (si + 1) + "영역 (시제 · 어휘)",
+      student: studentName,
+      score: st.score,
+      total: st.total,
+      wrong: st.wrong,
+      durationSec: elapsed[si],
+      detail: st.slice
+    });
+  }
+  show("sec-result-card");
+}
+</script>
+</body>
+</html>
